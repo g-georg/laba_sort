@@ -2,8 +2,9 @@
 #include <cmath>
 #include <fstream>
 #include <iostream>
+#include <float.h>
 
-constexpr int kNRectangles = 100000;
+const int kNRectangles = 100000;
 
 union FloatUnion {
   float f;
@@ -111,6 +112,16 @@ void for_graphs() {
 }
 
 int main() {
+  float f = -std::numeric_limits<float>::max(); 
+  std::cout << f << '\n';
+  float_to_bin(f);
+
+
+  std::cout << f - 1000 << '\n';
+  float_to_bin(f - 1000);
+
+  return 0;
+
   task0();
   task1();
   task2();
